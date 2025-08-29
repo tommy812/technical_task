@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+:root {
+  --background: #1C1C1C;
+  --foreground: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #1C1C1C;
+    --foreground: #ffffff;
+  }
+}
+
+body {
+  background: #1C1C1C;
+  color: #ffffff;
+  font-family: var(--font-rubik), Arial, Helvetica, sans-serif;
+  font-weight: 400;
+  font-size: 25px;
+  line-height: 100%;
+  letter-spacing: 0%;
+}
+
+
+
+
+
+
+/* Smooth transitions */
+* {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+/* Line clamp utilities */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+/* Safari backdrop-filter support */
+@layer utilities {
+  .backdrop-blur-xl {
+    --tw-backdrop-blur: blur(24px);
+    -webkit-backdrop-filter: var(--tw-backdrop-blur);
+    backdrop-filter: var(--tw-backdrop-blur);
+  }
+  
+  .backdrop-blur-sm {
+    --tw-backdrop-blur: blur(4px);
+    -webkit-backdrop-filter: var(--tw-backdrop-blur);
+    backdrop-filter: var(--tw-backdrop-blur);
+  }
+}
+
+@supports (-webkit-backdrop-filter: blur(1px)) {
+  .safari-bg-fix {
+    background-color: rgba(0, 0, 0, 0.3) !important;
+  }
+}
+
+/* Color consistency across browsers */
+* {
+  -webkit-color-correction: sRGB;
+  color-correction: sRGB;
+}
+
+/* Force consistent backdrop rendering */
+.backdrop-blur-xl {
+  --tw-backdrop-blur: blur(24px);
+  -webkit-backdrop-filter: var(--tw-backdrop-blur);
+  backdrop-filter: var(--tw-backdrop-blur);
+  /* Force hardware acceleration on Safari */
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+}
+
+.fixed, .backdrop-blur-xl {
+  -webkit-transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+/* Safari-specific fixes */
+@supports (-webkit-backdrop-filter: blur(1px)) {
+  /* Safari backdrop filter */
+  .backdrop-blur-xl {
+    -webkit-backdrop-filter: blur(24px);
+    backdrop-filter: blur(24px);
+  }
+  
+  /* Safari background opacity fix */
+  .bg-black\/20 {
+    background-color: rgba(0, 0, 0, 0.2) !important;
+  }
+  
+  .bg-black\/30 {
+    background-color: rgba(0, 0, 0, 0.3) !important;
+  }
+}
+
+/* Color profile consistency */
+html {
+  -webkit-color-correction: sRGB;
+  color-correction: sRGB;
+}
+
+/* Hardware acceleration */
+.fixed {
+  -webkit-transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0);
+}
